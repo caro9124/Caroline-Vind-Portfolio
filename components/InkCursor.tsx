@@ -29,7 +29,8 @@ const GHOST_LIFE_MIN = 180; // ms; varied per ghost so the trail dissolves uneve
 const GHOST_LIFE_MAX = 340;
 const MAX_TILT = 3; // degrees of rotational lag on fast moves
 
-// Handwritten thoughts
+// Handwritten thoughts (switched off: Caroline preferred the cursor without words)
+const SHOW_THOUGHTS = false;
 const THOUGHTS = [
   "so smart", "wow", "brilliant", "ooh", "click", "moving around", "ahh", "idea",
   "love that", "interesting", "yes", "nice", "wait", "very good", "that's it", "genius",
@@ -287,7 +288,7 @@ export default function InkCursor() {
             addGhost(last.x + dx * k, last.y + dy * k, now, s01);
           }
 
-          if (speed > THOUGHT_SPEED) {
+          if (SHOW_THOUGHTS && speed > THOUGHT_SPEED) {
             activeTime += Math.min(dt, 50);
             if (activeTime >= nextThoughtIn && think(now)) {
               activeTime = 0;

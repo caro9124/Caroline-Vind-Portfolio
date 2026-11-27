@@ -6,11 +6,24 @@ export const cv = {
   title: "Creative Branding & Marketing student",
   portrait: { src: "/images/cv/portrait-face.jpg", width: 270, height: 350 },
   pdf: "/files/Caroline-Vind-CV.pdf",
+  /** One-page sheet with QR codes to the portfolio and LinkedIn, for attaching to applications. */
+  qrSheet: "/files/Caroline-Vind-Portfolio-QR.pdf",
   profile: [
     "Branding & Marketing student with a strong interest in brand storytelling, social media strategy, e-commerce and creative campaign development.",
-    "Experienced in developing social media concepts, assisting content production and contributing to visual identity and brand storytelling. I thrive where creativity and strategy meet, and work independently, with an eye for detail.",
+    "Experienced in social media concepts, content production and visual identity, with a strong visual intuition for what looks right. I thrive where creativity and strategy meet, and work independently, with an eye for detail.",
   ],
   experience: [
+    {
+      role: "Digital Marketing & E-commerce Intern",
+      org: "PIECES (BESTSELLER)",
+      dates: "Oct 2026 – Dec 2026",
+      points: [
+        "Ran piecesstores.dk in Shopify: campaign themes, sales, collections, Clerk search",
+        "Designed and sent 3 newsletters a week (Klaviyo + Figma); open rates 40–42%",
+        "Redesigned @piecesstoresdk and grew it from 2,873 to 3,059 followers",
+        "Planned, styled and shot content; edited organic reels and Meta ads",
+      ],
+    },
     {
       role: "Social Media Student Assistant",
       org: "VIA Design & Business",
@@ -23,13 +36,20 @@ export const cv = {
       ],
     },
     {
+      role: "Runway Model",
+      org: "VIA Graduate Fashion Show ’25",
+      dates: "Dec 2025",
+      points: [
+        "Walked for a graduating designer at HEART museum and captured backstage content for VIA’s social media",
+      ],
+    },
+    {
       role: "Play Agent",
       org: "LEGO House",
       dates: "Mar 2025 – Aug 2025",
       points: [
         "Engaged international visitors through interactive brand experiences",
         "Communicated the LEGO brand universe through storytelling and activities",
-        "Developed strong communication and audience engagement skills",
       ],
     },
     {
@@ -38,7 +58,6 @@ export const cv = {
       dates: "Dec 2024 – Mar 2025",
       points: [
         "Delivered customer service in a fast-paced retail environment",
-        "Supported product promotion and customer engagement",
         "Assisted with visual merchandising and in-store campaign displays",
       ],
     },
@@ -52,7 +71,6 @@ export const cv = {
     "Guest lecturer, “To SoMe or not to SoMe?!”, VIA (2026)",
     "Workshop host for Aarhus Gymnasium’s International HF class (2026)",
     "Volunteer, Baum und Pferdgarten, Copenhagen Fashion Week (2026)",
-    "Model & content capture, VIA Graduate Show ’25",
   ],
   education: [
     {
@@ -65,6 +83,7 @@ export const cv = {
   ],
   skills: [
     "Brand storytelling",
+    "Visual intuition",
     "Social media strategy",
     "Content creation",
     "Concept development",

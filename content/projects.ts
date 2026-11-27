@@ -11,6 +11,8 @@ export type ProjectLink = { label: string; href: string };
 
 export type Project = {
   slug: string;
+  /** Real work for an employer ("experience") or a concept / academic / personal project. */
+  kind: "experience" | "project";
   /** The name before the colon in the original title. */
   name: string;
   /** The descriptor after the colon in the original title, shown as the category line. */
@@ -47,42 +49,28 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  // Has its own long case-study page (app/work/pieces-stores-denmark); content lives in content/pieces.ts.
   {
-    slug: "sunday-syndrome",
-    name: "Sunday Syndrome",
-    focus: "Brand Identity & Campaign Strategy",
+    slug: "pieces-stores-denmark",
+    kind: "experience",
+    name: "PIECES Internship",
+    focus: "Digital Marketing & E-commerce Intern · PIECES (BESTSELLER)",
     year: "2026",
-    context: "Conceptual streetwear brand",
-    tools: ["Canva", "Google Gemini", "Midjourney", "Adobe Photoshop"],
+    context: "Internship, Oct – Dec 2026",
+    client: "PIECES (BESTSELLER)",
+    role: "Digital Marketing & E-commerce Intern",
+    tools: ["Shopify", "Klaviyo", "Figma", "Canva", "Clerk", "Meta Business Suite", "Instagram", "CapCut", "Notion", "Claude"],
     description: [
-      "Sunday Syndrome is a conceptual streetwear brand developed to explore branding, campaign creation, and marketing strategy. The project includes the development of a visual identity, campaign concept, PR package, QR-based activation, and email marketing concept, supported by defined campaign objectives. It demonstrates my ability to combine creative branding, storytelling, and marketing planning to build a cohesive brand concept.",
+      "Responsible for the webshop piecesstores.dk (Shopify), the @piecesstoresdk Instagram, newsletters (Klaviyo) and campaigns – with a focus on creating a clear red thread across all channels.",
     ],
-    link: {
-      label: "See the project here",
-      href: "https://canva.link/3mixl4d4gv52ym8",
-    },
-    cover: { src: "/images/projects/sunday-syndrome/cover.webp", width: 960, height: 900, alt: "Model in the Sunday Syndrome hoodie on a city staircase" },
-    preview: { rotate: -1.2, focus: "50% 30%", aspect: 4 / 5 },
-  },
-  {
-    slug: "lululemon-x-the-ordinary",
-    name: "Lululemon x The Ordinary",
-    focus: "Product Extension Concept",
-    year: "2025",
-    context: "Product extension concept",
-    tools: ["Canva", "AI tools"],
-    description: [
-      "This project rethinks the Lululemon water bottle as both a functional object and a branding opportunity.",
-      "In addition to physical refinements, I developed a conceptual collaboration with The Ordinary: a clip-on lip balm charm designed to embed beauty into daily wellness routines.",
-      "The result is a strategic extension that connects utility, personalization, and cultural visibility.",
-    ],
-    cover: { src: "/images/projects/lululemon-x-the-ordinary/cover.webp", width: 1400, height: 2349, alt: "Water bottle with lip balm charm in a calm interior" },
-    preview: { rotate: 0.9, focus: "50% 60%", aspect: 3 / 4 },
+    cover: { src: "/images/pieces/hover-gifts.jpg", width: 1050, height: 1400, alt: "A stack of gifts wrapped in PIECES paper and ribbon on a steel counter" },
+    preview: { rotate: -1, focus: "50% 55%", aspect: 0.75 },
   },
   {
     slug: "via-design-and-business",
+    kind: "experience",
     name: "VIA Design & Business",
-    focus: "Instagram Strategy",
+    focus: "Social Media Student Assistant · Instagram Strategy",
     year: "2025 – 2026",
     context: "Student position",
     client: "VIA Design & Business",
@@ -113,7 +101,42 @@ export const projects: Project[] = [
     preview: { rotate: -0.6, focus: "50% 50%", aspect: 3 / 4 },
   },
   {
+    slug: "sunday-syndrome",
+    kind: "project",
+    name: "Sunday Syndrome",
+    focus: "Brand Identity & Campaign Strategy",
+    year: "2026",
+    context: "Conceptual streetwear brand",
+    tools: ["Canva", "Google Gemini", "Midjourney", "Adobe Photoshop"],
+    description: [
+      "Sunday Syndrome is a conceptual streetwear brand developed to explore branding, campaign creation, and marketing strategy. The project includes the development of a visual identity, campaign concept, PR package, QR-based activation, and email marketing concept, supported by defined campaign objectives. It demonstrates my ability to combine creative branding, storytelling, and marketing planning to build a cohesive brand concept.",
+    ],
+    link: {
+      label: "See the project here",
+      href: "https://canva.link/3mixl4d4gv52ym8",
+    },
+    cover: { src: "/images/projects/sunday-syndrome/cover.webp", width: 960, height: 900, alt: "Model in the Sunday Syndrome hoodie on a city staircase" },
+    preview: { rotate: -1.2, focus: "50% 30%", aspect: 4 / 5 },
+  },
+  {
+    slug: "lululemon-x-the-ordinary",
+    kind: "project",
+    name: "Lululemon x The Ordinary",
+    focus: "Product Extension Concept",
+    year: "2025",
+    context: "Product extension concept",
+    tools: ["Canva", "AI tools"],
+    description: [
+      "This project rethinks the Lululemon water bottle as both a functional object and a branding opportunity.",
+      "In addition to physical refinements, I developed a conceptual collaboration with The Ordinary: a clip-on lip balm charm designed to embed beauty into daily wellness routines.",
+      "The result is a strategic extension that connects utility, personalization, and cultural visibility.",
+    ],
+    cover: { src: "/images/projects/lululemon-x-the-ordinary/cover.webp", width: 1400, height: 2349, alt: "Water bottle with lip balm charm in a calm interior" },
+    preview: { rotate: 0.9, focus: "50% 60%", aspect: 3 / 4 },
+  },
+  {
     slug: "editorial-concept",
+    kind: "project",
     name: "Editorial Concept",
     focus: "Graphic Design and Art Direction",
     year: "2026",
@@ -127,6 +150,7 @@ export const projects: Project[] = [
   },
   {
     slug: "the-improved-bag",
+    kind: "project",
     name: "The Improved Bag",
     focus: "Product Concept",
     year: "2025",
@@ -140,9 +164,10 @@ export const projects: Project[] = [
   },
   {
     slug: "organic-pinterest-growth",
+    kind: "project",
     name: "Organic Pinterest Growth",
-    focus: "10M+ Impressions",
-    year: "2024",
+    focus: "10M+ impressions on one pin · 1.86M across the account",
+    year: "2024 – now",
     context: "Fashion-focused Pinterest pin",
     tools: ["Pinterest"],
     description: [
@@ -156,7 +181,7 @@ export const projects: Project[] = [
           "126K+ engagements",
           "11.68K saves",
           "1.18M pin clicks",
-          "52.5K monthly profile views",
+          "100K+ monthly views",
         ],
       },
     ],
@@ -181,5 +206,8 @@ export const projects: Project[] = [
     preview: { rotate: 0.6, focus: "50% 35%", aspect: 4 / 5 },
   },
 ];
+
+export const experience = projects.filter((p) => p.kind === "experience");
+export const personalProjects = projects.filter((p) => p.kind === "project");
 
 export const projectNumber = (i: number) => String(i + 1).padStart(2, "0");

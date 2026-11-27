@@ -12,7 +12,7 @@ import type { Journey, Stroke } from "./processDrawing";
  * updates happen in a requestAnimationFrame loop.
  */
 
-export type StageCopy = { title: string; line: string };
+export type StageCopy = { title: string; line: string; proof?: { label: string; href: string } };
 type Pt = [number, number];
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
@@ -332,6 +332,17 @@ export default function ProcessJourney({
             <p className="mt-2 text-[clamp(1.15rem,1.7vw,1.6rem)] italic leading-[1.1] tracking-[-0.02em]">
               {c.line}
             </p>
+            {c.proof && (
+              <a
+                href={c.proof.href}
+                className="group/proof mt-2.5 inline-flex items-baseline gap-1.5 text-[10px] font-medium uppercase leading-[1.35] tracking-[0.04em]"
+              >
+                <span className="bg-[linear-gradient(var(--color-blush),var(--color-blush))] bg-[length:100%_40%] bg-bottom bg-no-repeat transition-[background-size] duration-300 group-hover/proof:bg-[length:100%_100%]">
+                  {c.proof.label}
+                </span>
+                <span aria-hidden="true" className="transition-transform duration-300 group-hover/proof:translate-x-0.5">→</span>
+              </a>
+            )}
           </li>
         ))}
       </ol>

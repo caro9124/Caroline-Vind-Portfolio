@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Inter, Reenie_Beanie } from "next/font/google";
 import localFont from "next/font/local";
-import { person } from "@/content/site";
+import { person, site } from "@/content/site";
 import InkCursor from "@/components/InkCursor";
+import Lightbox from "@/components/Lightbox";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -23,9 +24,20 @@ const script = Reenie_Beanie({
   display: "swap",
 });
 
+const description = `${person.firstName} ${person.lastName} ${person.intro}`;
+
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: `${person.firstName} ${person.lastName} — Portfolio`,
-  description: `${person.firstName} ${person.lastName} ${person.intro}`,
+  description,
+  openGraph: {
+    type: "website",
+    siteName: `${person.firstName} ${person.lastName}`,
+    title: `${person.firstName} ${person.lastName} — Portfolio`,
+    description,
+    locale: "en_GB",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
@@ -35,6 +47,7 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} ${display.variable} ${script.variable}`}>
       <body className="min-h-svh bg-paper font-sans text-ink">
         {children}
+        <Lightbox />
         <InkCursor />
       </body>
     </html>

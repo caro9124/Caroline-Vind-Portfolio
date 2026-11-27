@@ -33,6 +33,13 @@ export default function CvPage() {
             >
               Download PDF ↓
             </a>
+            <a
+              href={cv.qrSheet}
+              download
+              className="underline-offset-4 transition-opacity duration-300 hover:underline hover:opacity-60"
+            >
+              QR sheet ↓
+            </a>
             <PrintButton />
           </div>
         </div>
@@ -59,10 +66,10 @@ function Sheet() {
       </dl>
 
       {/* Masthead */}
-      <header className="mt-[7mm] grid grid-cols-[1fr_52mm] gap-[8mm]">
+      <header className="mt-[5mm] grid grid-cols-[1fr_52mm] gap-[8mm]">
         <div>
-          <p className="font-display text-[54pt] leading-[0.8] tracking-[0.02em]">CV</p>
-          <h1 className="mt-[5mm] text-[30pt] italic leading-[0.9] tracking-[-0.04em]">{fullName}</h1>
+          <p className="font-display text-[46pt] leading-[0.8] tracking-[0.02em]">CV</p>
+          <h1 className="mt-[4mm] text-[30pt] italic leading-[0.9] tracking-[-0.04em]">{fullName}</h1>
           <p className="mt-[2.5mm] text-[7pt] font-medium uppercase tracking-[0.08em]">{cv.title}</p>
           <p className="mt-[1.5mm] text-[7.5pt]">
             <span className="italic">Portfolio: </span>
@@ -93,18 +100,14 @@ function Sheet() {
             priority
             className="h-[70mm] w-full object-cover object-top grayscale"
           />
-          <figcaption className="mt-[3.5mm] flex justify-between text-[6.5pt] italic">
-            <span>fig. 0 — the brand</span>
-            <span>2026</span>
-          </figcaption>
         </figure>
       </header>
 
       {/* Body */}
-      <div className="mt-[8mm] grid flex-1 grid-cols-[1fr_58mm] gap-[9mm]">
+      <div className="mt-[6mm] grid flex-1 grid-cols-[1fr_58mm] gap-[9mm]">
         <div>
           <Section label="Experience">
-            <ol className="space-y-[4.5mm]">
+            <ol className="space-y-[3mm]">
               {cv.experience.map((job) => (
                 <li key={job.org}>
                   <div className="flex items-baseline justify-between gap-3">
@@ -112,7 +115,7 @@ function Sheet() {
                     <span className="shrink-0 text-[6.5pt] tabular-nums">{job.dates}</span>
                   </div>
                   <p className="mt-[0.8mm] text-[6.5pt] font-medium uppercase tracking-[0.08em]">{job.org}</p>
-                  <ul className="mt-[1.8mm] space-y-[0.8mm] text-[8pt] leading-[1.35]">
+                  <ul className="mt-[1.5mm] space-y-[0.4mm] text-[8pt] leading-[1.35]">
                     {job.points.map((point) => (
                       <li key={point} className="flex gap-[2mm]">
                         <span aria-hidden="true">–</span>
@@ -125,19 +128,12 @@ function Sheet() {
             </ol>
           </Section>
 
-          <Section label="Earlier" className="mt-[5mm]">
+          <Section label="Earlier" className="mt-[3.5mm]">
             <p className="text-[7.5pt] leading-[1.5]">{cv.earlier.join(" · ")}</p>
           </Section>
 
-          <Section label="In practice" className="mt-[5mm]">
-            <ul className="space-y-[0.8mm] text-[7.5pt] leading-[1.4]">
-              {cv.inPractice.map((item) => (
-                <li key={item} className="flex gap-[2mm]">
-                  <span aria-hidden="true">–</span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+          <Section label="In practice" className="mt-[3.5mm]">
+            <p className="text-[7.5pt] leading-[1.5]">{cv.inPractice.join(" · ")}</p>
           </Section>
         </div>
 
@@ -179,6 +175,9 @@ function Sheet() {
                 <span className="italic">{c.name}</span>, {c.issuer} ({c.year})
               </p>
             ))}
+            <a href="/certificates" className="mt-[1mm] inline-block text-[7pt] italic underline-offset-2 hover:underline print:hidden">
+              See certificates →
+            </a>
           </Section>
 
           <Section label="Languages" className="mt-[5mm]">
@@ -202,7 +201,7 @@ function Sheet() {
       </div>
 
       {/* Footer */}
-      <footer className="mt-[6mm] flex items-end justify-between border-t border-ink pt-[3mm]">
+      <footer className="mt-[3mm] flex items-end justify-between border-t border-ink pt-[3mm]">
         <p className="text-[6.5pt] italic">
           {fullName} — Curriculum vitae, Edition 2026
         </p>

@@ -18,7 +18,7 @@ export default function ContactPage() {
   return (
     <>
       <SiteNav />
-      <main className="grid gap-20 px-6 pb-40 pt-32 md:px-10 md:pt-40 lg:grid-cols-12 lg:gap-8 lg:px-[4.5vw] lg:pt-[24vh]">
+      <main className="grid gap-20 overflow-x-clip px-6 pb-40 pt-32 md:px-10 md:pt-40 lg:grid-cols-12 lg:gap-8 lg:px-[4.5vw] lg:pt-[24vh]">
         <section aria-labelledby="contact-heading" className="animate-rise lg:col-span-7">
           <p className="text-[10px] italic">(Contact)</p>
           <h1
@@ -92,6 +92,13 @@ export default function ContactPage() {
                 Download PDF ↓
               </a>
             </div>
+            <a
+              href={cv.qrSheet}
+              download
+              className="mt-3 inline-block text-[10px] font-medium uppercase tracking-[0.04em] underline-offset-4 transition-opacity duration-300 hover:underline hover:opacity-60"
+            >
+              Portfolio sheet with QR code ↓
+            </a>
           </div>
 
           <div className="max-w-[320px] border-t border-ink/15 pt-4">

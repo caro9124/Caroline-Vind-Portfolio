@@ -13,8 +13,11 @@ import { projectNumber, projects } from "@/content/projects";
 
 export const dynamicParams = false;
 
+// Projects with their own dedicated page (a static route next to this one) are left out here.
+const ownPage = ["pieces-stores-denmark", "via-design-and-business", "organic-pinterest-growth"];
+
 export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+  return projects.filter((p) => !ownPage.includes(p.slug)).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({

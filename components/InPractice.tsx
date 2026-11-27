@@ -116,7 +116,34 @@ function EditorialLayout({ entry }: { entry: PracticeEntry }) {
           <Print image={group} rotate={2} className="mt-10" sizes="(min-width: 768px) 18vw, 45vw" />
         </div>
       </div>
+      {entry.more && <MoreStrip images={entry.more} />}
     </div>
+  );
+}
+
+/** A loose row of small prints under a layout; each opens in the site-wide viewer. */
+function MoreStrip({ images }: { images: PracticeImage[] }) {
+  const tilts = [-1.5, 1, -0.5, 1.5, -1];
+  return (
+    <ul data-gallery className="col-span-full -mt-2 grid grid-cols-3 items-start gap-4 sm:grid-cols-5 md:gap-6">
+      {images.map((img, i) => (
+        <li key={img.src}>
+          <figure data-caption={img.alt} style={{ rotate: `${tilts[i % tilts.length]}deg` }} className="transition-[scale] duration-300 ease-out">
+            <div
+              data-zoom="image"
+              data-src={img.src}
+              data-alt={img.alt}
+              role="button"
+              tabIndex={0}
+              aria-label={`View larger: ${img.alt}`}
+              className="print-grain relative cursor-zoom-in overflow-hidden shadow-[0_1px_3px_rgba(0,0,0,0.08),0_12px_28px_-16px_rgba(0,0,0,0.3)]"
+            >
+              <Image src={img.src} alt={img.alt} width={img.width} height={img.height} sizes="(min-width: 768px) 16vw, 30vw" className="aspect-[3/4] h-auto w-full object-cover" />
+            </div>
+          </figure>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -140,7 +167,11 @@ function FeatureLayout({ entry }: { entry: PracticeEntry }) {
 
       <div className="relative z-10 flex flex-col gap-12">
         <Meta entry={entry} />
-        <div className="grid grid-cols-[1.15fr_1fr] items-start gap-6 md:max-w-[440px]">
+        <div
+          className={`grid items-start gap-6 ${
+            entry.video2 ? "grid-cols-2 md:max-w-[560px] md:grid-cols-[1fr_1fr_0.9fr]" : "grid-cols-[1.15fr_1fr] md:max-w-[440px]"
+          }`}
+        >
           {entry.video && (
             <div className="-rotate-2">
               <div className="transition-transform duration-500 ease-out hover:-translate-y-1 motion-reduce:transition-none">
@@ -149,40 +180,90 @@ function FeatureLayout({ entry }: { entry: PracticeEntry }) {
               {entry.video.caption && <p className="mt-3 text-[10px] italic">{entry.video.caption}</p>}
             </div>
           )}
-          <Print image={boxes} rotate={3} tape className="mt-14" sizes="(min-width: 768px) 14vw, 40vw" />
+          {entry.video2 && (
+            <div className="mt-10 rotate-[1.5deg]">
+              <div className="transition-transform duration-500 ease-out hover:-translate-y-1 motion-reduce:transition-none">
+                <GalleryVideo {...entry.video2} />
+              </div>
+              {entry.video2.caption && <p className="mt-3 text-[10px] italic">{entry.video2.caption}</p>}
+            </div>
+          )}
+          <Print
+            image={boxes}
+            rotate={3}
+            tape
+            className={entry.video2 ? "mt-14 hidden md:block" : "mt-14"}
+            sizes="(min-width: 768px) 14vw, 40vw"
+          />
         </div>
       </div>
+      {entry.more && <MoreStrip images={entry.more} />}
     </div>
   );
 }
 
-/** Guest lecture: the title itself is the image; photos stay small. */
+/**
+ * Guest lecture: the talk's slot is drawn as an event from the
+ * colour-coded week on the About page, and what we covered reads as numbered slides.
+ */
 function TypeLayout({ entry }: { entry: PracticeEntry }) {
-  const [schedule, room, chocolate] = entry.images;
+  const [, room, chocolate] = entry.images;
 
   return (
-    <div>
-      <p className="text-[10px] font-medium uppercase tracking-[0.04em]">{entry.organisation}</p>
-      <h3 className="mt-4 text-[clamp(1.75rem,3.2vw,2.75rem)] italic leading-[0.95] tracking-[-0.03em]">
-        <span className="relative inline-block">
-          {entry.title}
-          <HandUnderline />
-        </span>
-      </h3>
+    <div className="grid gap-14 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:gap-10">
+      <div>
+        <p className="text-[10px] font-medium uppercase tracking-[0.04em]">{entry.organisation}</p>
+        <h3 className="mt-4 text-[clamp(1.75rem,3.2vw,2.75rem)] italic leading-[0.95] tracking-[-0.03em]">
+          <span className="relative inline-block">
+            {entry.title}
+            <HandUnderline />
+          </span>
+        </h3>
 
-      <div className="mt-8 max-w-[560px] rotate-[-0.6deg] border border-ink/10">
-        <Photo image={schedule} sizes="(min-width: 768px) 560px, 90vw" />
-      </div>
+        {entry.slot && (
+          <div className="relative mt-10 w-[min(300px,85%)]">
+            <p aria-hidden="true" className="absolute -top-7 right-0 rotate-[-4deg] font-script text-[1.3rem] leading-none">
+              on the timetable ↓
+            </p>
+            <div className="rotate-[-1.5deg] rounded-[3px] bg-ink px-4 py-3 text-paper shadow-[0_1px_3px_rgba(0,0,0,0.12),0_14px_30px_-16px_rgba(0,0,0,0.45)]">
+              <p className="text-[10px] tabular-nums opacity-70">{entry.slot.time}</p>
+              <p className="mt-1 text-[15px] italic leading-tight tracking-[-0.01em]">{entry.title}</p>
+              <p className="mt-2 text-[10px] uppercase tracking-[0.04em]">
+                {entry.slot.label} · {entry.slot.who}
+              </p>
+            </div>
+          </div>
+        )}
 
-      <div className="mt-14 grid gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-10">
-        <Meta entry={entry} hideTitle />
-        <div className="grid grid-cols-[1.2fr_1fr] items-start gap-5">
+        <div className="mt-14 grid max-w-[460px] grid-cols-[1.2fr_1fr] items-start gap-5">
           <Print image={room} rotate={-1.5} sizes="(min-width: 768px) 20vw, 50vw" />
-          <div className="mt-16">
+          <div className="mt-12">
             <Print image={chocolate} rotate={3} sizes="(min-width: 768px) 16vw, 40vw" />
             {entry.note && <Note className="mt-4 -rotate-3">{entry.note}</Note>}
           </div>
         </div>
+      </div>
+
+      <div className="md:pt-10">
+        <Meta entry={entry} hideTitle />
+        {entry.topics && (
+          <div className="mt-12 max-w-[440px]">
+            <p className="text-[10px] italic">(What we talked about)</p>
+            <ol className="mt-3 border-t border-ink/15">
+              {entry.topics.map((t, i) => (
+                <li
+                  key={t}
+                  className="group grid grid-cols-[2.5rem_1fr] items-baseline gap-2 border-b border-ink/15 py-3.5 transition-colors duration-200 hover:bg-blush/40"
+                >
+                  <span className="text-[10px] tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="text-[clamp(1rem,1.4vw,1.2rem)] italic leading-snug tracking-[-0.01em] transition-transform duration-300 group-hover:translate-x-1">
+                    {t}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
       </div>
     </div>
   );

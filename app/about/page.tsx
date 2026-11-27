@@ -302,8 +302,8 @@ function Heritage() {
 function Hours() {
   return (
     <Chapter id="hours">
-      <div className="mt-14 grid gap-8 md:grid-cols-12">
-        <div className="md:col-span-4">
+      <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-12">
+        <div className="min-w-0 md:col-span-4">
           <p className="text-[clamp(2.25rem,5vw,4.5rem)] italic leading-[0.95] tracking-[-0.035em]">
             Everything has a colour.
           </p>
@@ -312,7 +312,7 @@ function Hours() {
             {calendarNotes.margin} →
           </p>
         </div>
-        <div className="md:col-span-8">
+        <div className="min-w-0 md:col-span-8">
           <WeekCalendar events={calendarWeek} />
         </div>
       </div>
@@ -433,6 +433,18 @@ function Contact() {
             className="text-[11px] font-medium uppercase tracking-[0.04em] underline-offset-4 transition-opacity duration-300 hover:underline hover:opacity-60"
           >
             See the work →
+          </Link>
+          <Link
+            href="/cv"
+            className="text-[11px] font-medium uppercase tracking-[0.04em] underline-offset-4 transition-opacity duration-300 hover:underline hover:opacity-60"
+          >
+            CV →
+          </Link>
+          <Link
+            href="/certificates"
+            className="text-[11px] font-medium uppercase tracking-[0.04em] underline-offset-4 transition-opacity duration-300 hover:underline hover:opacity-60"
+          >
+            Certificates →
           </Link>
         </div>
       </div>

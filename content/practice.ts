@@ -34,6 +34,14 @@ export type PracticeEntry = {
   link?: { label: string; href: string };
   /** A short silent film, played in a loop while on screen. */
   video?: { src: string; poster: string; width: number; height: number; label: string; caption?: string };
+  /** A second film, shown next to the first (the "feature" layout). */
+  video2?: { src: string; poster: string; width: number; height: number; label: string; caption?: string };
+  /** Extra photos, shown as a strip of small prints under the layout (click to view larger). */
+  more?: PracticeImage[];
+  /** What a talk covered, set as numbered "slides" (the "type" layout). */
+  topics?: string[];
+  /** The calendar slot it had, drawn like an event in the About page's colour-coded week. */
+  slot?: { time: string; label: string; who: string };
   /** A single figure to set large (the "metric" layout). */
   figure?: { value: string; label: string };
 };
@@ -44,27 +52,12 @@ export const practiceIntro = "Some things I’ve learned by doing.";
 
 export const practice: PracticeEntry[] = [
   {
-    slug: "via-social-media",
-    year: "2025",
-    when: "Dec 2025 – May 2026",
-    title: "Telling VIA’s story",
-    organisation: "VIA Design & Business",
-    role: "Student assistant, social media (part-time)",
-    description:
-      "For six months I ran the Design & Business Instagram profile, from idea development and planning to editing and publishing. Covering events like Open House meant capturing moments, conversations and atmosphere, and it gave me more than content. It gave me perspective: seeing VIA both as a student and as part of shaping the story we tell.",
-    note: "grateful for the trust and the responsibility",
-    layout: "metric",
-    figure: { value: "140,000+", label: "organic views in 60 days" },
-    images: [],
-    link: { label: "See the work", href: "/work/via-design-and-business" },
-  },
-  {
     slug: "graduate-show",
     year: "2025",
     when: "December",
-    title: "Graduate Show ’25",
+    title: "Graduate Fashion Show ’25",
     organisation: "VIA Design & Business · HEART museum",
-    role: "Model & content capture",
+    role: "Runway model & content capture",
     description:
       "I modelled for one of the graduating designers and helped capture content for VIA Design & Business’ social media during the show. Being behind the scenes, from the final preparations to seeing the collection come alive on the runway, reminded me why I enjoy working with fashion, visuals and creative projects.",
     layout: "editorial",
@@ -89,6 +82,13 @@ export const practice: PracticeEntry[] = [
         height: 1074,
       },
     ],
+    more: [
+      { src: `${dir}/gradshow-07.jpg`, alt: "The finale walk, all the looks on the runway together", width: 902, height: 1200 },
+      { src: `${dir}/gradshow-08.jpg`, alt: "Backstage, lacing up a corset before the show", width: 901, height: 1200 },
+      { src: `${dir}/gradshow-09.jpg`, alt: "Detail of the tulle and satin gown Caroline wore", width: 903, height: 1200 },
+      { src: `${dir}/gradshow-10.jpg`, alt: "Three of the looks, in black and white", width: 900, height: 1200 },
+      { src: `${dir}/gradshow-11.jpg`, alt: "Backstage with the other models after the show", width: 1088, height: 1200 },
+    ],
     video: {
       src: "/videos/gradshow-reel.mp4",
       poster: `${dir}/gradshow-reel-poster.jpg`,
@@ -105,7 +105,7 @@ export const practice: PracticeEntry[] = [
     organisation: "Baum und Pferdgarten",
     role: "Volunteer, pre-show setup",
     description:
-      "I volunteered with pre-show setup and practical tasks for Baum und Pferdgarten during Copenhagen Fashion Week, helping prepare the venue: carrying, setting up and getting everything in place before the first guest takes a seat. I also made a short film of the week for VIA Design & Business’ Instagram.",
+      "I volunteered with pre-show setup and practical tasks for Baum und Pferdgarten during Copenhagen Fashion Week, helping prepare the venue: carrying, setting up and getting everything in place before the first guest takes a seat. I also made a short film of the week for VIA Design & Business’ Instagram, and a day in the life for my own TikTok.",
     note: "before the doors open",
     layout: "feature",
     images: [
@@ -136,6 +136,21 @@ export const practice: PracticeEntry[] = [
       label: "A short film from Copenhagen Fashion Week, made for VIA Design & Business’ Instagram: runway shows, details and clothing rails",
       caption: "Filmed & edited for VIA Design & Business’ Instagram",
     },
+    video2: {
+      src: "/videos/cphfw-day-in-the-life.mp4",
+      poster: `${dir}/cphfw-day-in-the-life-poster.jpg`,
+      width: 540,
+      height: 960,
+      label: "A day-in-the-life film from Copenhagen Fashion Week: talks, a happy hour, an afterparty, volunteering and the Baum und Pferdgarten show",
+      caption: "Day in the life, for my own TikTok",
+    },
+    more: [
+      { src: `${dir}/cphfw-backstage-team.jpg`, alt: "The crew with the models backstage after the show", width: 900, height: 1200 },
+      { src: `${dir}/cphfw-runway-walk.jpg`, alt: "A model walking the Baum und Pferdgarten runway", width: 675, height: 1200 },
+      { src: `${dir}/cphfw-runway-look.jpg`, alt: "A look on the runway under the lighting rig", width: 900, height: 1200 },
+      { src: `${dir}/cphfw-carry.jpg`, alt: "Carrying rolls of runway material up the stairs", width: 900, height: 1200 },
+      { src: `${dir}/cphfw-crew.jpg`, alt: "The volunteer crew together in the venue", width: 900, height: 1200 },
+    ],
   },
   {
     slug: "guest-lecture",
@@ -145,7 +160,14 @@ export const practice: PracticeEntry[] = [
     organisation: "VIA Design & Business",
     role: "Guest speaker",
     description:
-      "Professor Anatolie Cantir invited me to give a guest lecture on social media, storytelling and content strategy. Usually I’m the one in the classroom listening; this time the roles were reversed. We talked about why social media is so much more than randomly posting videos, tools for planning and structuring content, how AI can support the creative process, and our value propositions as young Branding & Marketing students.",
+      "Professor Anatolie Cantir invited me to give a guest lecture on social media, storytelling and content strategy. Usually I’m the one in the classroom listening; this time the roles were reversed.",
+    topics: [
+      "Why social media is so much more than randomly posting videos",
+      "Tools for planning and structuring content",
+      "How AI can support the creative process",
+      "Our value propositions as young Branding & Marketing students",
+    ],
+    slot: { time: "08:20 – 09:40", label: "Guest speaker", who: "Caroline Markvad Vind" },
     note: "the chocolate was appreciated",
     layout: "type",
     images: [

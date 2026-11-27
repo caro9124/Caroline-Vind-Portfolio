@@ -26,3 +26,6 @@ next-env.d.ts
 
 # Local editor/tool settings
 /.claude/
+
+# iCloud-excluded copies (see node_modules / .next symlinks)
+*.nosync

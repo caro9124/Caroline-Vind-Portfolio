@@ -93,6 +93,14 @@ export const heritage = [
     note: "more in practice ↓",
     href: "/#in-practice",
   },
+  {
+    years: "2026",
+    role: "Digital marketing & e-commerce intern",
+    company: "PIECES (BESTSELLER)",
+    lesson: "Webshop, newsletters, Instagram and shoots for BESTSELLER’s PIECES: one red thread across every channel.",
+    note: "strategy meets styling →",
+    href: "/work/pieces-stores-denmark",
+  },
 ];
 
 export const palette = [
