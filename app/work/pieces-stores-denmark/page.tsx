@@ -134,12 +134,23 @@ export default function PiecesPage() {
         {/* Webshop */}
         <Chapter id="webshop" number={num("webshop")} label="Webshop" platform={pieces.webshop.platform}>
           <Intro title={pieces.webshop.title} text={pieces.webshop.text} points={pieces.webshop.points} />
-          <figure className="mx-auto mt-14 max-w-[1100px]">
-            <div className="shadow-[0_1px_3px_rgba(0,0,0,0.08),0_16px_40px_-18px_rgba(0,0,0,0.3)]">
-              <MediaFrame item={pieces.webshop.desktop} sizes="100vw" />
-            </div>
-            <figcaption className="mt-3 text-[10px] italic">{pieces.webshop.desktop.caption}</figcaption>
-          </figure>
+          {/* Before / after: the webshop as it was, next to Caroline's autumn theme. */}
+          <div className="mt-14 grid items-start gap-10 md:grid-cols-2 md:gap-10">
+            <figure>
+              <p className="text-[10px] font-medium uppercase tracking-[0.04em]">Before</p>
+              <div className="mt-3 opacity-90 shadow-[0_1px_3px_rgba(0,0,0,0.08),0_16px_40px_-18px_rgba(0,0,0,0.3)]">
+                <MediaFrame item={pieces.webshop.before} sizes="(min-width: 768px) 45vw, 100vw" />
+              </div>
+              <figcaption className="mt-3 text-[10px] italic">{pieces.webshop.before.caption}</figcaption>
+            </figure>
+            <figure>
+              <p className="text-[10px] font-medium uppercase tracking-[0.04em]">After</p>
+              <div className="mt-3 shadow-[0_1px_3px_rgba(0,0,0,0.08),0_16px_40px_-18px_rgba(0,0,0,0.3)]">
+                <MediaFrame item={pieces.webshop.desktop} sizes="(min-width: 768px) 45vw, 100vw" />
+              </div>
+              <figcaption className="mt-3 text-[10px] italic">{pieces.webshop.desktop.caption}</figcaption>
+            </figure>
+          </div>
           <ul className="mt-14 grid grid-cols-2 items-end gap-6 md:grid-cols-4 md:gap-10">
             {pieces.webshop.mobile.map((m, i) => (
               <Card key={i} item={m} tilt={[-1, 0.8, -0.5, 0.6][i]} sizes="(min-width: 768px) 30vw, 50vw" phone={m.type === "video" && m.height > m.width * 1.5} />
@@ -153,16 +164,6 @@ export default function PiecesPage() {
               <Card key={i} item={t} sizes="(min-width: 768px) 45vw, 100vw" />
             ))}
           </ul>
-          <div className="mt-10 grid items-center gap-6 md:grid-cols-2 md:gap-10">
-            <ul>
-              <Card item={pieces.webshop.earlier} sizes="(min-width: 768px) 45vw, 100vw" />
-            </ul>
-            <p aria-hidden="true" className="hidden rotate-[-4deg] font-script text-[1.6rem] leading-tight md:block">
-              ← one of my earlier themes,
-              <br />
-              for comparison
-            </p>
-          </div>
         </Chapter>
 
         {/* 02 Figma */}
