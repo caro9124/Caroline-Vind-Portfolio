@@ -55,7 +55,7 @@ export default function ContactPage() {
             <dl className="mt-3 grid grid-cols-[4.5rem_1fr] gap-y-2 text-[11px]">
               <dt className="italic">Email</dt>
               <dd>
-                <a href={`mailto:${contact.email}`} className="underline-offset-4 hover:underline">
+                <a href={`mailto:${contact.email}`} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">
                   {contact.email}
                 </a>
               </dd>
@@ -152,8 +152,8 @@ function CardBack() {
               <dd>
                 <a
                   href={row.href}
-                  target={row.href.startsWith("http") ? "_blank" : undefined}
-                  rel={row.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                  target={row.href.startsWith("tel:") ? undefined : "_blank"}
+                  rel={row.href.startsWith("tel:") ? undefined : "noopener noreferrer"}
                   className="tabular-nums underline-offset-2 hover:underline"
                 >
                   {row.v}

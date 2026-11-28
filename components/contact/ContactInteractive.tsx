@@ -76,9 +76,14 @@ export function BriefForm() {
 
 const enc = encodeURIComponent;
 
-/** Hands the message to the visitor's default email app (does nothing if none is set up). */
+/**
+ * Hands the message to the visitor's default email app (does nothing if none is set up). Opened in a
+ * new tab so a web mail handler (e.g. Gmail in the browser) doesn't replace the portfolio.
+ */
 function openMailApp(subject: string, body: string) {
-  window.location.href = `mailto:${contact.email}?subject=${enc(subject)}&body=${enc(body)}`;
+  const url = `mailto:${contact.email}?subject=${enc(subject)}&body=${enc(body)}`;
+  // Runs inside the click/submit, so browsers allow the new tab.
+  window.open(url, "_blank", "noopener,noreferrer");
 }
 
 /**

@@ -217,7 +217,11 @@ function Contact({ label, value, href }: { label: string; value: string; href?: 
       <dt className="text-[6pt] font-medium uppercase tracking-[0.08em]">{label}</dt>
       <dd className="mt-[0.8mm] truncate">
         {href ? (
-          <a href={href} className="underline-offset-2 hover:underline">
+          <a
+            href={href}
+            {...(href.startsWith("mailto:") || href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            className="underline-offset-2 hover:underline"
+          >
             {value}
           </a>
         ) : (

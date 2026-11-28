@@ -14,7 +14,7 @@ import { contact } from "@/content/contact";
 
 const closingLinks = [
   { label: "Brief me →", detail: "a two-minute form", href: "/contact" },
-  { label: `Email ↗`, detail: contact.email, href: `mailto:${contact.email}` },
+  { label: `Email ↗`, detail: contact.email, href: `mailto:${contact.email}`, external: true },
   { label: "LinkedIn ↗", detail: "caroline-vind", href: contact.linkedin, external: true },
   { label: "Download CV ↓", detail: "one page, PDF", href: "/files/Caroline-Vind-CV.pdf", download: true },
 ];
