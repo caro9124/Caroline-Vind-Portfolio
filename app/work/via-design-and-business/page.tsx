@@ -103,9 +103,9 @@ export default function ViaPage() {
 
         <Chapter id="reels" number="03" label="Reels" platform="CapCut">
           <Intro title={via.reels.title} text={via.reels.text} />
-          <ul className="mt-14 grid grid-cols-2 items-start gap-6 md:grid-cols-4 md:gap-10">
+          <ul className="mt-14 grid grid-cols-2 items-start gap-6 sm:grid-cols-3 lg:grid-cols-6 lg:gap-6">
             {via.reels.items.map((m, i) => (
-              <Card key={i} item={m} tilt={[-0.8, 0.6, -0.5, 0.9][i]} sizes="(min-width: 768px) 22vw, 50vw" shadow={m.type === "image"} />
+              <Card key={i} item={m} tilt={[-0.8, 0.6, -0.5, 0.9, -0.4, 0.7][i % 6]} sizes="(min-width: 1024px) 16vw, (min-width: 640px) 30vw, 50vw" />
             ))}
           </ul>
         </Chapter>

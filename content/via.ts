@@ -50,7 +50,7 @@ export const via = {
 
   reels: {
     title: "Made for the feed",
-    text: "Filmed and edited by me for VIA Design & Business’ Instagram. My Open House reel was also shared on LinkedIn by a VIA student counsellor.",
+    text: "Filmed and edited by me for VIA Design & Business’ Instagram.",
     items: [
       {
         type: "video",
@@ -79,7 +79,33 @@ export const via = {
         alt: "A short film from VIA Herning Fashion Show ’25: backstage and the finale walk",
         caption: "Graduate Show ’25",
       },
-      { type: "image", src: `${dir}/events/linkedin-open-house.jpg`, width: 647, height: 1400, alt: "A VIA student counsellor sharing Caroline’s Open House reel on LinkedIn", caption: "Shared on LinkedIn" },
+      {
+        type: "video",
+        src: "/videos/via-reel-kvote2.mp4",
+        poster: "/videos/via-reel-kvote2.jpg",
+        width: 540,
+        height: 750,
+        alt: "A reel for VIA Design & Business: ‘pov: du nåede heldigvis at søge kvote 2’, with shows, parties and student life",
+        caption: "pov: you made it in time",
+      },
+      {
+        type: "video",
+        src: "/videos/via-reel-bitten-by-the-bug.mp4",
+        poster: "/videos/via-reel-bitten-by-the-bug.jpg",
+        width: 540,
+        height: 750,
+        alt: "A reel for VIA Design & Business: encouraging students to apply through kvote 2, from the exhibition and the workshops",
+        caption: "Apply to kvote 2",
+      },
+      {
+        type: "video",
+        src: "/videos/via-reel-models.mp4",
+        poster: "/videos/via-reel-models.jpg",
+        width: 540,
+        height: 750,
+        alt: "A reel for VIA Design & Business: students building miniature room models in the workshop",
+        caption: "Model making in the workshop",
+      },
     ] as Slot[],
   },
 
@@ -91,6 +117,7 @@ export const via = {
         name: "Open House",
         date: "18 Feb 2026",
         items: [
+          { type: "image", src: `${dir}/events/linkedin-open-house.jpg`, width: 647, height: 1400, alt: "A VIA student counsellor sharing Caroline’s Open House reel on LinkedIn", caption: "My reel, shared on LinkedIn by a VIA student counsellor" } as Slot,
           ev("open-house-01", 900, 1200, "A ‘Velkommen til Campus Herning’ roll-up banner at the entrance", "Welcome to Campus Herning"),
           ev("open-house-07", 675, 1200, "A Fashion Design roll-up banner in the corridor", "Fashion Design"),
           ev("open-house-02", 900, 1200, "Printed textiles and a tailored jacket on display", "Textile prints"),
@@ -102,7 +129,6 @@ export const via = {
           ev("open-house-12", 675, 1200, "A Pattern Design roll-up banner beside clothing rails", "Pattern Design"),
           ev("open-house-10", 675, 1200, "Knitted and woven garments on mannequins", "Knitwear"),
           ev("open-house-06", 675, 1200, "A visual communication display with green props", "Visual communication"),
-          ev("open-house-11", 675, 1200, "The glass-roofed atrium at VIA in Herning", "The atrium"),
         ],
       },
       {

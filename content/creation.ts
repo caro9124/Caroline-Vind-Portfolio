@@ -190,6 +190,32 @@ const events: CreationItem[] = [
   cphfw("cphfw-carry", 900, 1200, "Carrying rolls of runway material up the stairs", "Setting up"),
 ];
 
+
+// Reels for VIA's Instagram, and TikTok-style edits (Nov 2026 upload).
+const vid = (src: string, w: number, h: number, alt: string, caption: string, title: string, tag: CreationTag, brand: string, href?: string): CreationItem => ({
+  type: "video",
+  src: `/videos/${src}.mp4`,
+  poster: `/videos/${src}.jpg`,
+  width: w,
+  height: h,
+  alt,
+  caption,
+  title,
+  tag,
+  brand,
+  ...(href ? { href } : {}),
+});
+const tiktoks: CreationItem[] = [
+  vid("tiktok-runway-01", 540, 960, "A split-screen runway edit: three views of the same show, stacked", "Filmed & edited for my own TikTok", "Runway, split three ways", "TikTok", "My TikTok"),
+  vid("pieces-summer-school", 540, 960, "A summer film in a meadow, ending on ‘build your summer piece by piece’ and the PIECES logo", "A PIECES concept, made for a school project", "Build your summer piece by piece", "TikTok", "School project · PIECES"),
+  vid("tiktok-runway-02", 540, 960, "A split-screen runway edit: the runway from above and the show’s name on screen", "Filmed & edited for my own TikTok", "Runway, from above", "TikTok", "My TikTok"),
+];
+const viaReels: CreationItem[] = [
+  vid("via-reel-kvote2", 540, 750, "A reel for VIA Design & Business: ‘pov: du nåede heldigvis at søge kvote 2’", "Filmed & edited for VIA Design & Business’ Instagram", "pov: you made it in time", "Instagram reel", "VIA Design & Business", viaHref),
+  vid("via-reel-bitten-by-the-bug", 540, 750, "A reel for VIA Design & Business encouraging students to apply through kvote 2", "Filmed & edited for VIA Design & Business’ Instagram", "Apply to kvote 2", "Instagram reel", "VIA Design & Business", viaHref),
+  vid("via-reel-models", 540, 750, "A reel for VIA Design & Business: students building miniature room models", "Filmed & edited for VIA Design & Business’ Instagram", "Model making in the workshop", "Instagram reel", "VIA Design & Business", viaHref),
+];
+
 /** Spreads `extra` evenly through `base`, starting a few tiles in. */
 const sprinkle = (base: CreationItem[], extra: CreationItem[], start = 5): CreationItem[] => {
   const out = [...base];
@@ -240,5 +266,16 @@ export const creation: CreationItem[] = [
   events[1],
   ...wall.slice(2, 4),
   events[0],
-  ...sprinkle(wall.slice(4), events.slice(2), 3),
+  ...wall.slice(4, 6),
+  tiktoks[0],
+  viaReels[0],
+  ...wall.slice(6, 9),
+  tiktoks[1],
+  ...wall.slice(9, 11),
+  viaReels[1],
+  ...wall.slice(11, 14),
+  tiktoks[2],
+  ...wall.slice(14, 16),
+  viaReels[2],
+  ...sprinkle(wall.slice(16), events.slice(2), 3),
 ];
