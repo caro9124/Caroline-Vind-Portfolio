@@ -153,6 +153,16 @@ export default function PiecesPage() {
               <Card key={i} item={t} sizes="(min-width: 768px) 45vw, 100vw" />
             ))}
           </ul>
+          <div className="mt-10 grid items-center gap-6 md:grid-cols-2 md:gap-10">
+            <ul>
+              <Card item={pieces.webshop.earlier} sizes="(min-width: 768px) 45vw, 100vw" />
+            </ul>
+            <p aria-hidden="true" className="hidden rotate-[-4deg] font-script text-[1.6rem] leading-tight md:block">
+              ← one of my earlier themes,
+              <br />
+              for comparison
+            </p>
+          </div>
         </Chapter>
 
         {/* 02 Figma */}
@@ -164,9 +174,15 @@ export default function PiecesPage() {
             </div>
             <figcaption className="mt-3 text-[10px] italic">{pieces.figma.board.caption}</figcaption>
           </figure>
-          <ul className="mt-12 grid grid-cols-2 gap-6 md:grid-cols-3 md:gap-10">
+          <ul className="mt-12 grid grid-cols-2 items-start gap-6 md:grid-cols-3 md:gap-10">
             {pieces.figma.items.map((t, i) => (
-              <Card key={i} item={t} tilt={[-0.8, 0.6, -0.4][i]} sizes="(min-width: 768px) 30vw, 50vw" />
+              <Card
+                key={i}
+                item={t}
+                tilt={[-0.8, 0.6, -0.4][i % 3]}
+                sizes={t.height > t.width ? "(min-width: 768px) 12vw, 24vw" : "(min-width: 768px) 30vw, 50vw"}
+                figureClassName={t.height > t.width ? "mx-auto w-[48%] md:w-[38%]" : ""}
+              />
             ))}
           </ul>
           <h3 className="mt-24 font-brush text-[16px] lowercase tracking-[0.02em]">from graphic to newsletter</h3>

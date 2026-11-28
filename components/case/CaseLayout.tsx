@@ -83,16 +83,19 @@ export function Card({
   tilt = 0,
   phone = false,
   shadow = false,
+  figureClassName = "",
 }: {
   item: Slot;
   sizes: string;
   tilt?: number;
   phone?: boolean;
   shadow?: boolean;
+  /** Extra classes on the figure, e.g. to narrow a tall image so it doesn't stretch its row. */
+  figureClassName?: string;
 }) {
   return (
     <li>
-      <figure style={{ transform: `rotate(${tilt}deg)` }}>
+      <figure className={figureClassName} style={{ transform: `rotate(${tilt}deg)` }}>
         <div
           className={`overflow-hidden ${phone ? "rounded-[22px] border-[5px] border-ink" : ""} ${
             shadow ? "shadow-[0_1px_3px_rgba(0,0,0,0.08),0_14px_32px_-16px_rgba(0,0,0,0.3)]" : ""

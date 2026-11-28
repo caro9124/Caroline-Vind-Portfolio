@@ -29,3 +29,6 @@ next-env.d.ts
 
 # iCloud-excluded copies (see node_modules / .next symlinks)
 *.nosync
+
+# macOS sandbox temp files from video exports
+*.sb-*

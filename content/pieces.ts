@@ -131,6 +131,15 @@ export const pieces = {
         browser,
       ),
     ] as Slot[],
+    /** One of the earlier themes, shown on its own so the newer ones have something to be compared with. */
+    earlier: video(
+      "theme-earlier",
+      960,
+      608,
+      "Screen recording of an earlier PIECES theme: a burgundy ‘Tjek sæsonens nyheder’ banner, new arrivals, category tiles shot outdoors, sale and the footer",
+      "An earlier theme: season news in burgundy",
+      browser,
+    ),
   },
 
   calendar: {
