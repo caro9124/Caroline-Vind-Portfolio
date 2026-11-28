@@ -135,7 +135,7 @@ export default function PiecesPage() {
         <Chapter id="webshop" number={num("webshop")} label="Webshop" platform={pieces.webshop.platform}>
           <Intro title={pieces.webshop.title} text={pieces.webshop.text} points={pieces.webshop.points} />
           {/* Before / after: the webshop as it was, next to Caroline's autumn theme. */}
-          <div className="mt-14 grid items-start gap-10 md:grid-cols-2 md:gap-10">
+          <div data-gallery className="mt-14 grid items-start gap-10 md:grid-cols-2 md:gap-10">
             <figure>
               <p className="text-[10px] font-medium uppercase tracking-[0.04em]">Before</p>
               <div className="mt-3 opacity-90 shadow-[0_1px_3px_rgba(0,0,0,0.08),0_16px_40px_-18px_rgba(0,0,0,0.3)]">

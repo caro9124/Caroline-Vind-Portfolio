@@ -40,8 +40,9 @@ export default function Lightbox() {
         el.closest("figure")?.dataset.caption ?? el.closest("figure")?.querySelector("figcaption")?.textContent ?? "",
     });
     const openFrom = (el: HTMLElement) => {
-      const group = el.closest<HTMLElement>("[data-gallery]") ?? el.closest("ul") ?? el;
-      const all = [...group.querySelectorAll<HTMLElement>("[data-zoom]")];
+      const group = el.closest<HTMLElement>("[data-gallery]") ?? el.closest("ul");
+      // A frame outside any gallery or list opens on its own.
+      const all = group ? [...group.querySelectorAll<HTMLElement>("[data-zoom]")] : [el];
       setShots(all.map(read));
       setIndex(Math.max(0, all.indexOf(el)));
     };
