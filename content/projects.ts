@@ -107,7 +107,7 @@ export const projects: Project[] = [
     focus: "Brand Identity & Campaign Strategy",
     year: "2026",
     context: "Conceptual streetwear brand",
-    tools: ["Canva", "Google Gemini", "Midjourney", "Adobe Photoshop"],
+    tools: ["Canva", "Higgsfield", "Google Gemini", "Midjourney", "Adobe Photoshop"],
     description: [
       "Sunday Syndrome is a conceptual streetwear brand developed to explore branding, campaign creation, and marketing strategy. The project includes the development of a visual identity, campaign concept, PR package, QR-based activation, and email marketing concept, supported by defined campaign objectives. It demonstrates my ability to combine creative branding, storytelling, and marketing planning to build a cohesive brand concept.",
     ],
@@ -203,7 +203,7 @@ export const projects: Project[] = [
       href: "https://dk.pinterest.com/pin/748864244398987327/",
     },
     cover: { src: "/images/projects/organic-pinterest-growth/cover.jpg", width: 1252, height: 1439, alt: "The fashion pin: a slogan T-shirt styled with wide jeans" },
-    preview: { rotate: 0.6, focus: "50% 35%", aspect: 4 / 5 },
+    preview: { rotate: 0.6, focus: "50% 40%", aspect: 3 / 4, src: "/images/projects/organic-pinterest-growth/pin-01.jpg" },
   },
 ];
 

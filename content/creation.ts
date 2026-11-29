@@ -11,6 +11,7 @@ export const creationTags = [
   "Paid social ad",
   "Instagram story",
   "TikTok",
+  "AI creative",
   "Fashion show",
   "Shoot photo",
   "Newsletter",
@@ -216,6 +217,46 @@ const viaReels: CreationItem[] = [
   vid("via-reel-models", 540, 750, "A reel for VIA Design & Business: students building miniature room models", "Filmed & edited for VIA Design & Business’ Instagram", "Model making in the workshop", "Instagram reel", "VIA Design & Business", viaHref),
 ];
 
+const aiCreative: CreationItem[] = [
+  vid("ai-runway", 960, 540, "An AI-generated runway film for a Balenciaga x Onitsuka Tiger collaboration concept: futuristic looks in silver, black and yellow, and neon green", "An AI runway film for a collab concept, made for a school project", "Balenciaga x Onitsuka Tiger", "AI creative", "School project"),
+  vid("ai-mayas-room", 640, 778, "An AI-generated clip of a model in a black bodysuit and jeans, sitting in a sunlit room", "AI example shot, brought to life · made with Savanah", "MAYAS Bodysuit: in the room", "AI creative", "School project"),
+  vid("ai-mayas-field", 540, 898, "An AI-generated clip of a model in a black bodysuit and jeans, leaning on a truck by hay bales", "AI example shot, brought to life · made with Savanah", "MAYAS Bodysuit: on the farm", "AI creative", "School project"),
+
+  {
+    type: "image",
+    src: "/images/ai/mayas-sporty-basic.jpg",
+    width: 1600,
+    height: 900,
+    alt: "‘Sporty Basic’ moodboard of bodysuit looks, a camcorder and film-strip photos",
+    caption: "The ‘Sporty Basic’ moodboard behind it",
+    title: "MAYAS Bodysuit: moodboard",
+    tag: "AI creative",
+    brand: "School project",
+  },
+  {
+    type: "image",
+    src: "/images/ai/mayas-field-still.jpg",
+    width: 855,
+    height: 1500,
+    alt: "An AI-generated photo of a model in a black bodysuit and jeans, leaning on a truck by hay bales, with a 1994 camcorder date stamp",
+    caption: "The AI still it started from · made with Savanah",
+    title: "MAYAS Bodysuit: the farm still",
+    tag: "AI creative",
+    brand: "School project",
+  },
+  {
+    type: "image",
+    src: "/images/ai/mayas-room-still.jpg",
+    width: 1044,
+    height: 1334,
+    alt: "An AI-generated photo of a model in a black bodysuit and jeans, sitting in a sunlit room",
+    caption: "The AI still it started from · made with Savanah",
+    title: "MAYAS Bodysuit: the room still",
+    tag: "AI creative",
+    brand: "School project",
+  },
+];
+
 /** Spreads `extra` evenly through `base`, starting a few tiles in. */
 const sprinkle = (base: CreationItem[], extra: CreationItem[], start = 5): CreationItem[] => {
   const out = [...base];
@@ -273,9 +314,12 @@ export const creation: CreationItem[] = [
   tiktoks[1],
   ...wall.slice(9, 11),
   viaReels[1],
+  aiCreative[0],
   ...wall.slice(11, 14),
   tiktoks[2],
+  aiCreative[1],
   ...wall.slice(14, 16),
   viaReels[2],
-  ...sprinkle(wall.slice(16), events.slice(2), 3),
+  aiCreative[2],
+  ...sprinkle(wall.slice(16), [...events.slice(2), ...aiCreative.slice(3)], 3),
 ];
