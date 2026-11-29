@@ -1,7 +1,6 @@
 // Organic Pinterest Growth, shown as a case study in the same style as PIECES and VIA
 // (app/work/organic-pinterest-growth).
-// The breakout-pin figures are Caroline's own (from the Readymag project; that pin peaked before
-// Pinterest's two-year analytics window). The account figures were read from Pinterest Analytics on
+// The breakout-pin figures are Pinterest Analytics, lifetime view of the top pin (screenshot, Nov 2026). The account figures were read from Pinterest Analytics on
 // 27 Nov 2026: pins she created, organic only, no ads.
 
 import type { Slot } from "./pieces";
@@ -11,21 +10,21 @@ const dir = "/images/projects/organic-pinterest-growth";
 export const pinterest = {
   slug: "organic-pinterest-growth",
   name: "Organic Pinterest Growth",
-  focus: "10M+ impressions on one pin · 1.86M across the account",
+  focus: "1.09M impressions on one pin · 1.86M across the account",
   note: "zero ad spend",
   period: "2024 – ongoing",
   channel: "Pinterest",
   format: "My own fashion & lifestyle photos",
   distribution: "100% organic",
   intro:
-    "It started with one fashion pin that organically passed 10 million impressions without paid promotion. Since then I’ve kept posting, and more and more of my pins are finding their own audience, turning a single viral moment into a steadily growing account.",
+    "It started with one fashion pin that organically passed 1 million impressions without paid promotion. Since then I’ve kept posting, and more and more of my pins are finding their own audience, turning a single viral moment into a steadily growing account.",
 
   /** The breakout pin, all time. */
   results: [
-    { value: "10M+", label: "impressions", detail: "on a single pin, fully organic" },
-    { value: "100K+", label: "monthly views", detail: "at the account’s peak" },
-    { value: "1.18M", label: "pin clicks", detail: "people tapping through" },
-    { value: "126K+", label: "engagements", detail: "including 11.68K saves" },
+    { value: "1.09M", label: "impressions", detail: "on a single pin, fully organic" },
+    { value: "~70K", label: "monthly views", detail: "the account today" },
+    { value: "122K", label: "pin clicks", detail: "people tapping through" },
+    { value: "1.37K", label: "saves", detail: "people keeping it for later" },
   ],
 
   /** The whole account over Pinterest's full two-year analytics window. */

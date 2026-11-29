@@ -131,7 +131,7 @@ export default function PinterestPage() {
                 <a href={pinterest.pinLink.href} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">
                   {pinterest.pinLink.label} ↗
                 </a>
-                <span className="rotate-[-3deg] font-script text-[1.2rem] not-italic">10M+ and counting</span>
+                <span className="rotate-[-3deg] font-script text-[1.2rem] not-italic">1M+ and counting</span>
               </figcaption>
             </figure>
 

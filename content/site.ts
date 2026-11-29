@@ -92,7 +92,7 @@ export const navItems = [
 
 // Proof up front: the strongest result from each piece of work, linking to where it's shown.
 export const highlights = [
-  { value: "10M+", label: "organic Pinterest impressions", detail: "on one pin, zero ad spend", href: "/work/organic-pinterest-growth" },
+  { value: "1.09M", label: "organic Pinterest impressions", detail: "on one pin, zero ad spend", href: "/work/organic-pinterest-growth" },
   { value: "140K+", label: "organic views for VIA", detail: "in 60 days on Instagram", href: "/work/via-design-and-business" },
   { value: "40–42%", label: "newsletter open rates", detail: "3 a week at PIECES", href: "/work/pieces-stores-denmark#newsletters" },
   { value: "+186", label: "Instagram followers", detail: "@piecesstoresdk, past 3,000", href: "/work/pieces-stores-denmark#instagram" },

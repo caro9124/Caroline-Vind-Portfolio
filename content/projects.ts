@@ -166,22 +166,21 @@ export const projects: Project[] = [
     slug: "organic-pinterest-growth",
     kind: "project",
     name: "Organic Pinterest Growth",
-    focus: "10M+ impressions on one pin · 1.86M across the account",
+    focus: "1.09M impressions on one pin · 1.86M across the account",
     year: "2024 – now",
     context: "Fashion-focused Pinterest pin",
     tools: ["Pinterest"],
     description: [
-      "In 2024, I created and published a fashion-focused Pinterest pin that organically generated over 10 million impressions without paid promotion.",
+      "In 2024, I created and published a fashion-focused Pinterest pin that organically generated over 1 million impressions without paid promotion.",
     ],
     highlights: [
       {
         heading: "Organic performance",
         items: [
-          "10M+ impressions",
-          "126K+ engagements",
-          "11.68K saves",
-          "1.18M pin clicks",
-          "100K+ monthly views",
+          "1.09M impressions on one pin",
+          "122K pin clicks",
+          "1.37K saves",
+          "~70K monthly views",
         ],
       },
     ],
