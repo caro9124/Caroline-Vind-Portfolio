@@ -280,6 +280,7 @@ export const pieces = {
       "Tracked KPIs weekly (Klaviyo, Instagram Insights, Shopify Analytics) and used AI tools (Claude, Shopify Sidekick, Klaviyo AI) to analyse results and optimise my workflow",
     ],
     stories: [
+      video("stories-cyber-to-party", 444, 786, "Instagram stories on @piecesstoresdk from 30 November to 2 December: Cyber Monday 25% off, the last day for Christmas gifts, the gift guide, Shop the Look and party season looks", "Stories · Cyber Monday to party season"),
       video("stories-black-friday", 444, 960, "Black Friday Instagram stories on @piecesstoresdk: 25% off everything", "Stories · Black Friday"),
       video("stories-vejle-day", 444, 960, "Instagram stories from the Vejle opening day", "Stories · Vejle opening day"),
       video("stories-vejle-eve", 444, 960, "Instagram stories the day before the Vejle grand opening", "Stories · the day before"),

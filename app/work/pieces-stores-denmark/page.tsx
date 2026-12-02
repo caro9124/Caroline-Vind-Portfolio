@@ -306,9 +306,9 @@ export default function PiecesPage() {
           </div>
           <h3 className="mt-24 font-brush text-[16px] lowercase tracking-[0.02em]">stories</h3>
           <p className="mt-3 max-w-[420px] text-[12px] leading-[1.45]">Daily stories, from campaign launches to the store opening, straight from the account.</p>
-          <ul className="mt-8 grid grid-cols-3 gap-4 md:max-w-3xl md:gap-8">
+          <ul className="mt-8 grid grid-cols-2 items-end gap-5 md:max-w-4xl md:grid-cols-4 md:gap-8">
             {pieces.instagram.stories.map((m, i) => (
-              <Card key={i} item={m} tilt={[-1, 0.7, -0.5][i]} sizes="(min-width: 768px) 20vw, 33vw" phone />
+              <Card key={i} item={m} tilt={[-0.6, 0.8, -0.5, 0.6][i]} sizes="(min-width: 768px) 20vw, 45vw" phone />
             ))}
           </ul>
         </Chapter>
