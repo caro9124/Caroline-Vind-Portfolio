@@ -208,6 +208,11 @@ export const pieces = {
       { type: "image", src: `${img}/figma/category-tiles.jpg`, width: 1044, height: 1400, alt: "Figma graphic: sparkles for party season", caption: "Party season graphic" },
     ] as Slot[],
     /** The denim graphic, and the full newsletter layout it was built into. */
+    /** The gift guide graphic, next to the newsletter as it landed in the inbox. */
+    giftGuide: {
+      graphic: { type: "image", src: `${img}/figma/gift-guide.jpg`, width: 1195, height: 1400, alt: "Figma newsletter graphic: Gift Guide, a stack of PIECES-wrapped presents with black ribbon", caption: "The graphic" } as Slot,
+      newsletter: video("nl-gift-guide", 960, 600, "The sent Gift Guide newsletter opened in Gmail: the graphic as the hero, a Shop Gift Guide button, product picks for Christmas gifts and shop-by-category tiles", "The newsletter, as it landed in the inbox", { x: 0.322, y: 0.215, w: 0.394, h: 0.685 }),
+    },
     layout: {
       graphic: { type: "image", src: `${img}/figma/denim.jpg`, width: 1128, height: 1400, alt: "Figma newsletter graphic: dress up your denim", caption: "The graphic" } as Slot,
       newsletter: { type: "image", src: `${img}/figma/nl-mockup-denim.jpg`, width: 224, height: 1192, alt: "Full newsletter mockup in Figma: dress up your denim hero, copy, product image, shop buttons and category tiles", caption: "The full newsletter layout" } as Slot,

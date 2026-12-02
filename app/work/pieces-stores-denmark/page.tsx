@@ -236,6 +236,26 @@ export default function PiecesPage() {
             </li>
           </ul>
 
+          <ul data-gallery className="mt-14 flex items-start gap-5 md:gap-12">
+            <li className="w-[48%] max-w-[380px]">
+              <figure style={{ transform: "rotate(-0.5deg)" }}>
+                <div className="shadow-[0_1px_3px_rgba(0,0,0,0.08),0_14px_32px_-16px_rgba(0,0,0,0.3)]">
+                  <MediaFrame item={pieces.figma.giftGuide.graphic} sizes="(min-width: 768px) 380px, 48vw" />
+                </div>
+                <figcaption className="mt-3 text-[10px] italic">{pieces.figma.giftGuide.graphic.caption}</figcaption>
+              </figure>
+            </li>
+            <li aria-hidden="true" className="hidden self-center font-script text-[1.6rem] md:block">→</li>
+            <li className="w-[48%] max-w-[380px]">
+              <figure style={{ transform: "rotate(0.5deg)" }}>
+                <div className="shadow-[0_1px_3px_rgba(0,0,0,0.08),0_14px_32px_-16px_rgba(0,0,0,0.3)]">
+                  <MediaFrame item={pieces.figma.giftGuide.newsletter} sizes="(min-width: 768px) 380px, 48vw" />
+                </div>
+                <figcaption className="mt-3 text-[10px] italic">{pieces.figma.giftGuide.newsletter.caption}</figcaption>
+              </figure>
+            </li>
+          </ul>
+
           <h3 className="mt-24 font-brush text-[16px] lowercase tracking-[0.02em]">desktop landing pages</h3>
           <p className="mt-3 max-w-[440px] text-[12px] leading-[1.45]">
             Hero banners for the webshop’s desktop landing pages, pairing looks from our own shoots.
