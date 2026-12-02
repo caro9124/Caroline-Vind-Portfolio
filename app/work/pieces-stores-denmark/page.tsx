@@ -157,6 +157,32 @@ export default function PiecesPage() {
             ))}
           </ul>
 
+          {/* A custom block built with Shopify's AI: desktop next to phone. */}
+          <h3 className="mt-24 font-brush text-[16px] lowercase tracking-[0.02em]">{pieces.webshop.shopTheLook.title}</h3>
+          <p className="mt-3 max-w-[460px] text-[12px] leading-[1.45]">{pieces.webshop.shopTheLook.text}</p>
+          <ul className="mt-5 max-w-[460px] space-y-1.5 text-[12px] leading-[1.45]">
+            {pieces.webshop.shopTheLook.points.map((pt) => (
+              <li key={pt} className="flex gap-2">
+                <span aria-hidden>·</span>
+                <span>{pt}</span>
+              </li>
+            ))}
+          </ul>
+          <div data-gallery className="mt-8 grid items-end gap-8 md:grid-cols-[1fr_minmax(0,240px)] md:gap-12">
+            <figure>
+              <div className="shadow-[0_1px_3px_rgba(0,0,0,0.08),0_16px_40px_-18px_rgba(0,0,0,0.3)]">
+                <MediaFrame item={pieces.webshop.shopTheLook.desktop} sizes="(min-width: 768px) 60vw, 100vw" />
+              </div>
+              <figcaption className="mt-3 text-[10px] italic">{pieces.webshop.shopTheLook.desktop.caption}</figcaption>
+            </figure>
+            <figure className="mx-auto w-[62%] md:w-full">
+              <div className="shadow-[0_1px_3px_rgba(0,0,0,0.08),0_16px_40px_-18px_rgba(0,0,0,0.3)]">
+                <MediaFrame item={pieces.webshop.shopTheLook.mobile} sizes="(min-width: 768px) 240px, 62vw" />
+              </div>
+              <figcaption className="mt-3 text-[10px] italic">{pieces.webshop.shopTheLook.mobile.caption}</figcaption>
+            </figure>
+          </div>
+
           <h3 className="mt-24 font-brush text-[16px] lowercase tracking-[0.02em]">{pieces.webshop.themesTitle}</h3>
           <p className="mt-3 max-w-[420px] text-[12px] leading-[1.45]">{pieces.webshop.themesText}</p>
           <ul className="mt-8 grid items-start gap-6 md:grid-cols-2 md:gap-10">

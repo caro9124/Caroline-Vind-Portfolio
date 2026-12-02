@@ -119,6 +119,7 @@ export const pieces = {
     themesTitle: "Campaign themes",
     themesText: "Each campaign got its own look on the webshop, built as a Shopify theme and scheduled in Launchpad.",
     themes: [
+      video("theme-christmas", 960, 518, "Screen recording of the Christmas theme on piecesstores.dk: the partywear and new arrivals collections with a ‘Julebyt frem til 15/1’ banner", "Christmas theme", { x: 0.018, y: 0.095, w: 0.982, h: 0.835 }),
       video("banner-christmas-desktop", 960, 400, "Christmas banner video for desktop: tying PIECES ribbon around wrapped gifts", "Christmas banner · desktop"),
       video("theme-partywear-desktop", 960, 608, "Screen recording of the partywear theme, with the digicam banner video", "Partywear theme", { x: 0, y: 0.095, w: 1, h: 0.82 }),
       video("theme-black-friday-v2", 960, 608, "Screen recording of the Black Friday theme on piecesstores.dk: 25% off everything, new in, matching sets, partywear and trendy pieces", "Black Friday theme", { x: 0.024, y: 0.095, w: 0.976, h: 0.845 }),
@@ -131,6 +132,32 @@ export const pieces = {
         browser,
       ),
     ] as Slot[],
+    /** A custom Shop the Look block Caroline built with Shopify's AI, live on piecesstores.dk. */
+    shopTheLook: {
+      title: "Shop the Look",
+      text: "Shopify had no block for this, so I built one. I wanted every outfit photo to link straight to the pieces in it, so I prompted Shopify’s AI step by step until we had a working Shop the Look block, and added it to the webshop’s menu.",
+      points: [
+        "No ready-made template existed, so I described the block to Shopify’s AI and refined it over several rounds",
+        "Each look is a styled photo with its pieces beside it: thumbnail, name and price, ready to click through",
+        "Works on desktop and on mobile, live on piecesstores.dk",
+      ],
+      desktop: video(
+        "shop-the-look-desktop",
+        960,
+        518,
+        "Screen recording of the Shop the Look page on piecesstores.dk on desktop: styled outfit photos with the products beside them, each with thumbnail, name and price",
+        "Shop the Look · desktop",
+        { x: 0.018, y: 0.095, w: 0.982, h: 0.835 }
+      ),
+      mobile: video(
+        "shop-the-look-mobile",
+        452,
+        924,
+        "Screen recording of the Shop the Look page on piecesstores.dk on a phone: outfit photos with the products listed underneath",
+        "Shop the Look · mobile",
+      ),
+    },
+
     /** The webshop before Caroline started, shown next to her autumn theme as a before/after. */
     before: video(
       "theme-earlier",
